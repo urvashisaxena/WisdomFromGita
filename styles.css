@@ -1,0 +1,363 @@
+/* ——————————————————————————————————————————————
+   Wisdom from the Gita — calming Indian palette
+   sandalwood cream · deep maroon · muted saffron ·
+   antique gold · peacock teal
+—————————————————————————————————————————————— */
+
+:root {
+  --cream: #f8f1e4;
+  --cream-deep: #f1e5d0;
+  --maroon: #5b2333;
+  --maroon-soft: #7a3b4a;
+  --saffron: #d98e32;
+  --saffron-soft: #e8b36a;
+  --gold: #b98a2e;
+  --gold-pale: #dfc98f;
+  --teal: #1f6f6b;
+  --teal-soft: #3c8f8a;
+  --ink: #3e2723;
+  --card-front-bg: #fdf8ee;
+  --card-back-bg: #fbf3e2;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { height: 100%; }
+
+body {
+  min-height: 100%;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--ink);
+  background-color: var(--cream);
+  /* layered, very subtle jaali / rangoli dot lattice */
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(217, 142, 50, 0.14), transparent 55%),
+    radial-gradient(circle at 50% 115%, rgba(31, 111, 107, 0.12), transparent 55%),
+    radial-gradient(rgba(185, 138, 46, 0.10) 1.2px, transparent 1.6px),
+    radial-gradient(rgba(91, 35, 51, 0.055) 1.2px, transparent 1.6px);
+  background-size: 100% 100%, 100% 100%, 46px 46px, 46px 46px;
+  background-position: 0 0, 0 0, 0 0, 23px 23px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.2rem 1.1rem 2.6rem;
+  overflow-x: hidden;
+}
+
+/* ——— soft rotating mandala behind everything ——— */
+.mandala-halo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(120vmin, 900px);
+  height: min(120vmin, 900px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(185, 138, 46, 0.07) 0deg 6deg,
+      transparent 6deg 15deg
+    ),
+    radial-gradient(circle, transparent 30%, rgba(185, 138, 46, 0.05) 31%, transparent 33%),
+    radial-gradient(circle, transparent 45%, rgba(91, 35, 51, 0.05) 46%, transparent 48%),
+    radial-gradient(circle, transparent 60%, rgba(31, 111, 107, 0.05) 61%, transparent 63%);
+  border-radius: 50%;
+  animation: mandala-turn 240s linear infinite;
+}
+
+@keyframes mandala-turn {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mandala-halo { animation: none; }
+}
+
+/* ——————————————— header ——————————————— */
+.site-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+.om {
+  font-size: 2.4rem;
+  color: var(--saffron);
+  text-shadow: 0 2px 14px rgba(217, 142, 50, 0.35);
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.site-title {
+  font-family: "Marcellus", "Cormorant Garamond", serif;
+  font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--maroon);
+}
+
+.site-subtitle {
+  margin-top: 0.3rem;
+  font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+  font-style: italic;
+  color: var(--teal);
+  letter-spacing: 0.04em;
+}
+
+.lotus-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.divider-line {
+  display: inline-block;
+  width: clamp(50px, 14vw, 110px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-flower { font-size: 1rem; filter: saturate(0.8); }
+
+/* ——————————————— card ——————————————— */
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.card-scene {
+  width: min(680px, 100%);
+  perspective: 1600px;
+}
+
+.flashcard {
+  width: 100%;
+  min-height: 430px;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.flashcard:focus-visible .card-inner {
+  box-shadow: 0 0 0 3px rgba(31, 111, 107, 0.45), 0 18px 45px rgba(91, 35, 51, 0.18);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 430px;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.35, 0.1, 0.25, 1);
+  border-radius: 14px;
+  box-shadow: 0 18px 45px rgba(91, 35, 51, 0.18);
+}
+
+.flashcard.is-flipped .card-inner { transform: rotateY(180deg); }
+
+/* swap animation when shuffling */
+.flashcard.is-leaving .card-inner {
+  transition: transform 0.3s ease-in, opacity 0.3s ease-in;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+}
+
+.flashcard.is-entering .card-inner {
+  animation: card-enter 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(-14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--gold-pale);
+  display: flex;
+  flex-direction: column;
+  padding: 2.1rem 1.9rem 1.3rem;
+  overflow: hidden;
+}
+
+/* double temple-frame border */
+.card-face::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(185, 138, 46, 0.55);
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.card-front {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(217, 142, 50, 0.08), transparent 60%),
+    var(--card-front-bg);
+}
+
+.card-back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(circle at 50% 100%, rgba(31, 111, 107, 0.07), transparent 60%),
+    var(--card-back-bg);
+}
+
+/* paisley-ish corner dots */
+.card-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, var(--saffron-soft) 2.5px, transparent 3.5px),
+    radial-gradient(circle at center, transparent 7px, rgba(185, 138, 46, 0.6) 7.5px, transparent 9px);
+}
+
+.card-corner.tl { top: 16px; left: 16px; }
+.card-corner.tr { top: 16px; right: 16px; }
+.card-corner.bl { bottom: 16px; left: 16px; }
+.card-corner.br { bottom: 16px; right: 16px; }
+
+.card-ref {
+  text-align: center;
+  font-family: "Marcellus", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.card-front .card-ref { font-family: "Tiro Devanagari Sanskrit", serif; text-transform: none; letter-spacing: 0.08em; font-size: 1.05rem; }
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.1rem;
+  overflow-y: auto;
+  padding: 0.2rem 0.3rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-pale) transparent;
+}
+
+.sanskrit {
+  font-family: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", serif;
+  font-size: clamp(1.25rem, 3.4vw, 1.7rem);
+  line-height: 1.9;
+  text-align: center;
+  color: var(--maroon);
+  white-space: pre-line;
+}
+
+.sanskrit.long { font-size: clamp(1.05rem, 2.8vw, 1.35rem); line-height: 1.8; }
+
+.transliteration {
+  font-style: italic;
+  font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+  line-height: 1.7;
+  text-align: center;
+  color: var(--maroon-soft);
+  white-space: pre-line;
+  opacity: 0.85;
+}
+
+.english {
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  line-height: 1.75;
+  text-align: center;
+  color: var(--ink);
+  max-width: 34em;
+}
+
+.english.long { font-size: clamp(1.05rem, 2.6vw, 1.25rem); }
+
+.attribution {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--teal);
+  text-align: center;
+}
+
+.flip-hint {
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-top: 0.9rem;
+  user-select: none;
+}
+
+/* ——————————————— controls ——————————————— */
+.controls {
+  margin-top: 1.7rem;
+  text-align: center;
+}
+
+.shuffle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Marcellus", serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  background: linear-gradient(160deg, var(--teal-soft), var(--teal));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 0.8rem 1.9rem;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(31, 111, 107, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.shuffle-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(31, 111, 107, 0.42); }
+.shuffle-btn:active { transform: translateY(0) scale(0.98); }
+
+.btn-icon { font-size: 1.15rem; }
+
+.deck-note {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--maroon-soft);
+  opacity: 0.75;
+}
+
+/* ——————————————— footer ——————————————— */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 2.4rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--maroon-soft);
+}
+
+.footer-fine { font-size: 0.8rem; margin-top: 0.3rem; opacity: 0.75; }
+
+.site-footer a { color: var(--teal); text-decoration: none; border-bottom: 1px dotted var(--teal-soft); }
+
+/* ——————————————— small screens ——————————————— */
+@media (max-width: 520px) {
+  body { padding: 1.5rem 0.8rem 2rem; }
+  .flashcard, .card-inner { min-height: 480px; }
+  .card-face { padding: 1.7rem 1.2rem 1rem; }
+}
