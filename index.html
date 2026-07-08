@@ -66,11 +66,29 @@
     </div>
 
     <div class="controls">
-      <button class="shuffle-btn" id="shuffleBtn" type="button">
-        <span class="btn-icon" aria-hidden="true">🕉️</span>
-        <span>Shuffle — new verse</span>
-      </button>
+      <div class="btn-row">
+        <button class="shuffle-btn" id="shuffleBtn" type="button">
+          <span class="btn-icon" aria-hidden="true">🕉️</span>
+          <span>Shuffle — new verse</span>
+        </button>
+        <div class="share-wrap">
+          <button class="share-btn" id="shareBtn" type="button"
+                  aria-haspopup="true" aria-expanded="false" aria-controls="shareMenu">
+            <span class="btn-icon" aria-hidden="true">🪔</span>
+            <span>Share this verse</span>
+          </button>
+          <div class="share-menu" id="shareMenu" role="menu" hidden>
+            <button type="button" role="menuitem" data-share="native" hidden>📲 Share via device…</button>
+            <button type="button" role="menuitem" data-share="x">𝕏 Post on X</button>
+            <button type="button" role="menuitem" data-share="whatsapp">💬 WhatsApp</button>
+            <button type="button" role="menuitem" data-share="facebook">📘 Facebook</button>
+            <button type="button" role="menuitem" data-share="image">🖼️ Download card image</button>
+            <button type="button" role="menuitem" data-share="copy">📋 Copy verse &amp; link</button>
+          </div>
+        </div>
+      </div>
       <p class="deck-note" id="deckNote"></p>
+      <p class="share-toast" id="shareToast" role="status" aria-live="polite"></p>
     </div>
   </main>
 

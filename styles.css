@@ -128,7 +128,8 @@ body {
 /* ——————————————— card ——————————————— */
 main {
   position: relative;
-  z-index: 1;
+  /* above the footer so the share menu can overlap it */
+  z-index: 2;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -311,6 +312,14 @@ main {
   text-align: center;
 }
 
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
 .shuffle-btn {
   display: inline-flex;
   align-items: center;
@@ -332,6 +341,69 @@ main {
 .shuffle-btn:active { transform: translateY(0) scale(0.98); }
 
 .btn-icon { font-size: 1.15rem; }
+
+/* ——— share button + menu ——— */
+.share-wrap { position: relative; }
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "Marcellus", serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--maroon);
+  background: linear-gradient(160deg, #fdf6e9, var(--cream-deep));
+  border: 1px solid var(--gold-pale);
+  border-radius: 999px;
+  padding: 0.8rem 1.9rem;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(185, 138, 46, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.share-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(185, 138, 46, 0.32); }
+.share-btn:active { transform: translateY(0) scale(0.98); }
+
+.share-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  min-width: 230px;
+  background: #fdf8ee;
+  border: 1px solid var(--gold-pale);
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(91, 35, 51, 0.22);
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.share-menu[hidden] { display: none; }
+
+.share-menu button {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+
+.share-menu button:hover { background: rgba(217, 142, 50, 0.12); }
+
+.share-toast {
+  min-height: 1.2em;
+  margin-top: 0.55rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--teal);
+}
 
 .deck-note {
   margin-top: 0.8rem;

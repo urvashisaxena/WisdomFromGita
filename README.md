@@ -7,6 +7,11 @@ Bhagavad Gita on every visit.
   with an IAST transliteration.
 - **Back of the card** — the English meaning. Tap or click the card to flip it.
 - **Shuffle** — the "Shuffle — new verse" button deals a fresh verse.
+- **Share** — post a verse that speaks to you straight to your socials:
+  the native share sheet on mobile (Instagram, WhatsApp, X, …), X /
+  WhatsApp / Facebook links on desktop, a downloadable share-card image
+  in the site's aesthetic, or copy the verse with a deep link
+  (`?verse=2.47`) that opens that exact verse for whoever taps it.
 
 ## Authentic text, real shuffle
 
